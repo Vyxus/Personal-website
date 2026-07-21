@@ -102,6 +102,35 @@
     color:var(--text-faint);
   }
 
+  .hero-points{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:16px;
+    margin-top:34px;
+  }
+  .hero-point{
+    padding:18px 18px 16px;
+    border:1px solid var(--border);
+    background:rgba(28,25,20,0.58);
+    border-radius:10px;
+  }
+  .hero-point .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--rust);
+    margin-bottom:10px;
+  }
+  .hero-point p{
+    margin:0;
+    color:var(--text-dim);
+    font-size:0.94rem;
+  }
+  @media (max-width:760px){
+    .hero-points{ grid-template-columns:1fr; }
+  }
+
   .boot-log{
     margin-top:44px;
     border-top:1px solid var(--border);
@@ -242,6 +271,82 @@
   .contact-row .v a{ color:var(--text); cursor:pointer; border-bottom:1px solid var(--border-soft); transition:all 0.2s ease; padding-bottom:2px; }
   .contact-row .v a:hover{ color:var(--rust); border-bottom-color:var(--rust); }
 
+  .project-grid{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:18px;
+  }
+  .project-card{
+    padding:22px;
+    border:1px solid var(--border);
+    background:linear-gradient(180deg, rgba(28,25,20,0.9), rgba(22,20,16,0.9));
+    border-radius:14px;
+    min-height:220px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .project-card .meta{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    align-items:flex-start;
+    margin-bottom:14px;
+  }
+  .project-card .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.76rem;
+    letter-spacing:0.06em;
+    color:var(--text-faint);
+  }
+  .project-card .type{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--rust);
+  }
+  .project-card h3{
+    font-size:1.08rem;
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  .project-card p{
+    margin:0;
+    color:var(--text-dim);
+    font-size:0.94rem;
+  }
+  .project-card .foot{
+    margin-top:18px;
+    padding-top:16px;
+    border-top:1px solid var(--border-soft);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.74rem;
+    color:var(--text-faint);
+  }
+  .case-study{
+    margin-top:42px;
+    padding:22px;
+    border:1px solid var(--border);
+    background:rgba(28,25,20,0.5);
+    border-radius:14px;
+  }
+  .case-study h3{
+    font-size:1.18rem;
+    margin-bottom:12px;
+  }
+  .case-study p{
+    margin:0;
+    color:var(--text-dim);
+    max-width:760px;
+  }
+  @media (max-width:900px){
+    .project-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width:640px){
+    .project-grid{ grid-template-columns:1fr; }
+  }
+
   .btn{
     display:inline-block;
     margin-top:26px;
@@ -281,7 +386,7 @@
     <div class="brand">helpdesklab.local</div>
     <div class="nav-links">
       <a href="#about">About</a>
-      <a href="#project">Projects</a>
+      <a href="#portfolio">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </div>
@@ -292,13 +397,27 @@
   <h1>Akram El Asouly</h1>
   <div class="role">IT Support &amp; Systems Administration</div>
   <p class="thesis">
-    Google-certified and self-directed. I built a seven-service business IT
-    environment from a bare hypervisor — network edge, identity, file and print,
-    a helpdesk, mail, and a live SIEM — and I can walk you through every failure
-    it produced along the way, because I'm the one who traced each of them to
-    root cause.
+    Google-certified and self-directed. I build and document IT environments
+    across networking, identity, support, mail, and security monitoring, then
+    test them against real failures so the work shows not just what exists, but
+    how it behaves when things break.
   </p>
   <div class="hero-loc">Morocco — open to IT Support / Junior Sysadmin / Helpdesk roles</div>
+
+  <div class="hero-points reveal">
+    <div class="hero-point">
+      <div class="label">Portfolio focus</div>
+      <p>Infrastructure, support workflows, and security monitoring presented as independent work areas, not a single showcase.</p>
+    </div>
+    <div class="hero-point">
+      <div class="label">How I work</div>
+      <p>Root-cause debugging, verbose log analysis, and honest documentation of what failed, what changed, and why.</p>
+    </div>
+    <div class="hero-point">
+      <div class="label">What to expect</div>
+      <p>A practical systems portfolio that reads like a real technical profile instead of a one-project landing page.</p>
+    </div>
+  </div>
 
   <div class="boot-log reveal">
     <div class="boot-row"><span class="host">pfsense</span><span class="state ok">[ ok ]</span><span class="desc">edge firewall — WAN/LAN segmentation, NAT</span></div>
@@ -331,80 +450,79 @@
   </div>
 </section>
 
-<section id="project" class="wrap">
+<section id="portfolio" class="wrap">
   <div class="sec-head reveal">
-    <div class="eyebrow">Featured Project</div>
-    <h2>HelpDeskLab — Multi-Server IT Infrastructure</h2>
-    <p>A self-built lab simulating a real small-business / MSP client environment, built end-to-end in VirtualBox.</p>
+    <div class="eyebrow">Projects</div>
+    <h2>Selected work</h2>
+    <p>These are the individual systems and service layers that make up the broader HelpDeskLab environment.</p>
   </div>
 
   <div class="reveal">
-    <div class="table-scroll">
-      <table class="lab-table">
-        <thead>
-          <tr><th>Layer</th><th>Components</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Virtualization</td><td>VirtualBox-hosted multi-VM lab</td></tr>
-          <tr><td>Edge / network</td><td>pfSense dual-interface edge (WAN + LAN)</td></tr>
-          <tr><td>Identity core</td><td>DC01 + DC02 — AD DS, DNS, DHCP failover</td></tr>
-          <tr><td>Business services</td><td>FILESRV01 (shares/print), TICKET01 (osTicket), MAIL01 (Postfix/Dovecot/Roundcube)</td></tr>
-          <tr><td>Security monitoring</td><td>Azure Arc + Log Analytics + Microsoft Sentinel</td></tr>
-          <tr><td>Internal subnet</td><td>192.168.50.0/24</td></tr>
-        </tbody>
-      </table>
+    <div class="project-grid">
+      <article class="project-card">
+        <div>
+          <div class="meta"><span class="num">01</span><span class="type">network</span></div>
+          <h3><a href="https://github.com/Vyxus/it-support-portfolio/blob/main/01-firewall-pfsense" target="_blank" rel="noopener">Firewall &amp; Network Edge</a></h3>
+          <p>WAN/LAN segmentation, NAT, and pfSense rule design for the lab edge.</p>
+        </div>
+        <div class="foot">Debug focus: interface assignment and host-only adapter behavior</div>
+      </article>
+      <article class="project-card">
+        <div>
+          <div class="meta"><span class="num">02</span><span class="type">identity</span></div>
+          <h3><a href="https://github.com/Vyxus/it-support-portfolio/blob/main/02-ad-domain-lab" target="_blank" rel="noopener">AD Domain Lab</a></h3>
+          <p>Windows Server identity core with OUs, GPOs, DNS, DHCP, and permissions testing.</p>
+        </div>
+        <div class="foot">Debug focus: an unattended-install account that looked like admin but wasn’t</div>
+      </article>
+      <article class="project-card">
+        <div>
+          <div class="meta"><span class="num">03</span><span class="type">availability</span></div>
+          <h3><a href="https://github.com/Vyxus/it-support-portfolio/blob/main/03-second-dc-ha" target="_blank" rel="noopener">Second DC &amp; High Availability</a></h3>
+          <p>Failover testing that keeps the domain alive when DC01 is offline.</p>
+        </div>
+        <div class="foot">Debug focus: a rename cascade that created multiple unrelated failures</div>
+      </article>
+      <article class="project-card">
+        <div>
+          <div class="meta"><span class="num">04</span><span class="type">operations</span></div>
+          <h3><a href="https://github.com/Vyxus/it-support-portfolio/blob/main/04-file-print-server" target="_blank" rel="noopener">File &amp; Print Server</a></h3>
+          <p>Shares, FSRM quotas, and a printer rollout managed through Group Policy.</p>
+        </div>
+        <div class="foot">Debug focus: stale DNS placeholders and a skipped migration step</div>
+      </article>
+      <article class="project-card">
+        <div>
+          <div class="meta"><span class="num">05</span><span class="type">support</span></div>
+          <h3><a href="https://github.com/Vyxus/it-support-portfolio/blob/main/05-ticketing-system" target="_blank" rel="noopener">Ticketing System (osTicket)</a></h3>
+          <p>A helpdesk stack that covers the full ticket lifecycle on a Linux web stack.</p>
+        </div>
+        <div class="foot">Debug focus: an HTTP 500 caused by a rejected MySQL password change</div>
+      </article>
+      <article class="project-card">
+        <div>
+          <div class="meta"><span class="num">06</span><span class="type">messaging</span></div>
+          <h3><a href="https://github.com/Vyxus/it-support-portfolio/blob/main/06-mail-server" target="_blank" rel="noopener">Mail Server</a></h3>
+          <p>Postfix, Dovecot, and Roundcube delivering mail across Linux services.</p>
+        </div>
+        <div class="foot">Debug focus: a hidden inbox path override in Dovecot</div>
+      </article>
+      <article class="project-card">
+        <div>
+          <div class="meta"><span class="num">09</span><span class="type">security</span></div>
+          <h3><a href="https://github.com/Vyxus/it-support-portfolio/blob/main/09-siem-sentinel" target="_blank" rel="noopener">SIEM with Microsoft Sentinel</a></h3>
+          <p>Azure Arc hybrid onboarding, Log Analytics, and KQL detections for visibility.</p>
+        </div>
+        <div class="foot">Debug focus: a DNS, auth, and RBAC chain plus a platform limitation</div>
+      </article>
     </div>
 
-    <div class="table-scroll" style="margin-top:44px;">
-      <table>
-        <thead>
-          <tr><th>#</th><th>Project</th><th>Demonstrates</th><th>The debug</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>01</td>
-            <td><a href="https://github.com/Vyxus/it-support-portfolio/blob/main/01-firewall-pfsense" target="_blank" rel="noopener">Firewall &amp; Network Edge</a></td>
-            <td>WAN/LAN segmentation, NAT, firewall rules</td>
-            <td>Interface assignment vs. VirtualBox host-only adapters</td>
-          </tr>
-          <tr>
-            <td>02</td>
-            <td><a href="https://github.com/Vyxus/it-support-portfolio/blob/main/02-ad-domain-lab" target="_blank" rel="noopener">AD Domain Lab</a></td>
-            <td>OUs, department groups, 3 GPOs, NTFS permissions proven both ways</td>
-            <td>An unattended-install account that looked like admin but wasn't</td>
-          </tr>
-          <tr>
-            <td>03</td>
-            <td><a href="https://github.com/Vyxus/it-support-portfolio/blob/main/03-second-dc-ha" target="_blank" rel="noopener">Second DC &amp; High Availability</a></td>
-            <td>DHCP failover, a real kill test (DC01 off, DC02 keeps the domain alive)</td>
-            <td>The DC rename cascade — 6 root causes ↓</td>
-          </tr>
-          <tr>
-            <td>04</td>
-            <td><a href="https://github.com/Vyxus/it-support-portfolio/blob/main/04-file-print-server" target="_blank" rel="noopener">File &amp; Print Server</a></td>
-            <td>Migrated shares, FSRM quotas, GPO-deployed printer</td>
-            <td>Stale IPv6 DNS placeholders + a silently-skipped migration step</td>
-          </tr>
-          <tr>
-            <td>05</td>
-            <td><a href="https://github.com/Vyxus/it-support-portfolio/blob/main/05-ticketing-system" target="_blank" rel="noopener">Ticketing System (osTicket)</a></td>
-            <td>Full LAMP stack, full ticket lifecycle</td>
-            <td>A cryptic HTTP 500 traced to a silently-rejected MySQL password change</td>
-          </tr>
-          <tr>
-            <td>06</td>
-            <td><a href="https://github.com/Vyxus/it-support-portfolio/blob/main/06-mail-server" target="_blank" rel="noopener">Mail Server</a></td>
-            <td>Real SMTP delivery + IMAP webmail</td>
-            <td>A Dovecot config override hiding the inbox ↓</td>
-          </tr>
-          <tr>
-            <td>09</td>
-            <td><a href="https://github.com/Vyxus/it-support-portfolio/blob/main/09-siem-sentinel" target="_blank" rel="noopener">SIEM with Microsoft Sentinel</a></td>
-            <td>Azure Arc hybrid onboarding, live KQL detections</td>
-            <td>A 3-layer DNS → auth → RBAC chain, plus a documented platform limitation</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="case-study">
+      <div class="eyebrow">Case study</div>
+      <h3>HelpDeskLab as the umbrella project</h3>
+      <p>
+        The full lab still ties everything together: VirtualBox-hosted infrastructure, pfSense at the edge, two domain controllers, file and print services, osTicket, mail, and Sentinel monitoring. The difference is that the page now presents those systems as separate portfolio entries first, so the site reads like a broader technical profile rather than one oversized project page.
+      </p>
     </div>
 
     <div class="incident">
