@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akram El Asouly — IT Support &amp; Systems Administration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#161410;
+    --panel:#1C1914;
+    --border:#332D22;
+    --border-soft:#252017;
+    --text:#EDE8DD;
+    --text-dim:#B8AFA3;
+    --text-faint:#8B7F6E;
+    --rust:#B8472E;
+    --rust-dim:rgba(184,71,46,0.13);
+    --ok:#7A9E71;
+    --warn:#B8892E;
+    --max:920px;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--rust); color:#161410; }
+  a{ color:inherit; text-decoration:none; cursor:pointer; transition:color 0.2s ease; }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  h1,h2,h3,h4{ font-family:'IBM Plex Sans', sans-serif; margin:0; }
+  :focus-visible{ outline:2px solid var(--rust); outline-offset:3px; }
+  button:focus-visible, a:focus-visible{ outline-offset:4px; }
+
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 26px; }
+
+  nav{
+    position:sticky; top:0; z-index:10;
+    background:var(--bg);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .nav-inner{
+    max-width:var(--max); margin:0 auto; padding:18px 26px;
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:14px;
+  }
+  .brand{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.04em;
+    color:var(--text-faint);
+    text-transform:uppercase;
+  }
+  .nav-links{ display:flex; gap:28px; font-size:0.9rem; color:var(--text-dim); }
+  .nav-links a{ cursor:pointer; padding:4px 0; border-bottom:1px solid transparent; transition:all 0.2s ease; }
+  .nav-links a:hover{ color:var(--rust); border-bottom-color:var(--rust); }
+
+  section{ padding:80px 0; border-bottom:1px solid var(--border-soft); }
+  section:last-of-type{ border-bottom:none; }
+  section:nth-child(even){ background:rgba(28,25,20,0.5); }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.09em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    margin-bottom:16px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{ padding-top:64px; }
+  .hero h1{
+    font-size:clamp(2.1rem, 5.4vw, 3.1rem);
+    font-weight:700;
+    line-height:1.12;
+    letter-spacing:-0.01em;
+  }
+  .hero .role{
+    margin-top:10px;
+    font-size:1.02rem;
+    color:var(--text-dim);
+    font-weight:500;
+  }
+  .hero p.thesis{
+    margin-top:22px;
+    max-width:620px;
+    color:var(--text-dim);
+    font-size:1.02rem;
+  }
+  .hero-loc{
+    margin-top:18px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.8rem;
+    color:var(--text-faint);
+  }
+
+  .boot-log{
+    margin-top:44px;
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    padding:18px 0;
+  }
+  .boot-row{
+    display:grid;
+    grid-template-columns:150px 90px 1fr;
+    gap:14px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.82rem;
+    padding:6px 0;
+    align-items:baseline;
+  }
+  .boot-row .host{ color:var(--text); }
+  .boot-row .state.ok{ color:var(--ok); }
+  .boot-row .state.warn{ color:var(--warn); }
+  .boot-row .desc{ color:var(--text-faint); }
+  @media (max-width:560px){
+    .boot-row{ grid-template-columns:1fr; gap:2px; }
+  }
+
+  /* ---------- section heads ---------- */
+  .sec-head{ margin-bottom:36px; max-width:640px; }
+  .sec-head h2{ font-size:clamp(1.4rem,3vw,1.9rem); font-weight:700; }
+  .sec-head p{ margin-top:10px; color:var(--text-dim); font-size:0.96rem; }
+
+  .prose p{ max-width:680px; color:var(--text-dim); font-size:1rem; }
+  .prose p + p{ margin-top:16px; }
+
+  /* ---------- tables ---------- */
+  .table-scroll{ overflow-x:auto; }
+  table{ width:100%; border-collapse:collapse; font-size:0.92rem; }
+  tbody tr{ transition:background-color 0.15s ease; }
+  tbody tr:hover{ background:rgba(184,71,46,0.08); }
+  th{
+    text-align:left;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    padding:0 14px 10px 0;
+    border-bottom:1px solid var(--border);
+    white-space:nowrap;
+  }
+  td{
+    padding:14px 14px 14px 0;
+    border-bottom:1px solid var(--border-soft);
+    color:var(--text-dim);
+    vertical-align:top;
+  }
+  td:first-child, th:first-child{ color:var(--text-faint); }
+  td a{ color:var(--text); border-bottom:2px solid var(--border); transition:all 0.2s ease; cursor:pointer; }
+  td a:hover{ color:var(--rust); border-bottom-color:var(--rust); }
+  .lab-table td:first-child{ color:var(--text); font-weight:500; white-space:nowrap; }
+
+  /* ---------- incident callouts (signature element) ---------- */
+  .incident{
+    margin-top:32px;
+    padding:22px;
+    padding-left:24px;
+    border-left:4px solid var(--rust);
+    background:var(--rust-dim);
+    border-radius:3px;
+  }
+  .incident .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:var(--rust);
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .incident h3{ font-size:1.15rem; font-weight:700; margin-bottom:12px; }
+  .incident p{ color:var(--text-dim); font-size:0.97rem; max-width:660px; }
+  .incident code{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.86em;
+    color:#FFE4D5;
+    background:rgba(184,71,46,0.35);
+    padding:2px 8px;
+    border-radius:3px;
+    border:1px solid rgba(184,71,46,0.5);
+  }
+  .incident + .incident{ margin-top:40px; }
+
+  .scope-note{
+    margin-top:36px;
+    font-size:0.9rem;
+    color:var(--text-faint);
+    max-width:660px;
+    font-style:italic;
+  }
+
+  /* ---------- skills as definition list ---------- */
+  .skill-def{ display:flex; flex-direction:column; gap:22px; }
+  .skill-def-row{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:20px;
+  }
+  .skill-def-row dt{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.03em;
+    color:var(--text);
+    font-weight:600;
+  }
+  .skill-def-row dd{ margin:0; color:var(--text-dim); font-size:0.94rem; }
+  @media (max-width:640px){
+    .skill-def-row{ grid-template-columns:1fr; gap:6px; }
+  }
+
+  /* ---------- certs / languages ---------- */
+  .two-col{ display:grid; grid-template-columns:1.4fr 1fr; gap:48px; }
+  @media (max-width:700px){ .two-col{ grid-template-columns:1fr; gap:28px; } }
+  .cert h4{ font-size:1rem; font-weight:600; }
+  .cert p{ margin-top:8px; color:var(--text-dim); font-size:0.92rem; }
+  .lang-row{
+    display:flex; justify-content:space-between;
+    padding:9px 0; border-bottom:1px solid var(--border-soft);
+    font-size:0.92rem;
+  }
+  .lang-row:last-child{ border-bottom:none; }
+  .lang-row .lvl{ font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--text-faint); }
+
+  /* ---------- contact ---------- */
+  .contact-grid{ display:flex; flex-direction:column; gap:10px; max-width:420px; }
+  .contact-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:12px 0; border-bottom:1px solid var(--border-soft);
+    font-size:0.94rem;
+  }
+  .contact-row:last-child{ border-bottom:none; }
+  .contact-row .k{ color:var(--text-faint); font-family:'IBM Plex Mono', monospace; font-size:0.78rem; }
+  .contact-row .v a{ color:var(--text); cursor:pointer; border-bottom:1px solid var(--border-soft); transition:all 0.2s ease; padding-bottom:2px; }
+  .contact-row .v a:hover{ color:var(--rust); border-bottom-color:var(--rust); }
+
+  .btn{
+    display:inline-block;
+    margin-top:26px;
+    font-size:0.9rem;
+    font-weight:600;
+    padding:11px 22px;
+    border-radius:4px;
+    background:var(--rust);
+    color:#17140F;
+    cursor:pointer;
+    transition:all 0.2s ease;
+    border:1px solid var(--rust);
+  }
+  .btn:hover{ opacity:0.85; transform:translateY(-1px); box-shadow:0 2px 8px rgba(184,71,46,0.25); }
+
+  footer{
+    padding:30px 0 50px;
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.76rem;
+    color:var(--text-faint);
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{ animation:none !important; transition:none !important; }
+    html{ scroll-behavior:auto; }
+  }
+
+  .reveal{ opacity:0; transform:translateY(10px); transition:opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">helpdesklab.local</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#project">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero wrap">
+  <h1>Akram El Asouly</h1>
+  <div class="role">IT Support &amp; Systems Administration</div>
+  <p class="thesis">
+    Google-certified and self-directed. I built a seven-service business IT
+    environment from a bare hypervisor — network edge, identity, file and print,
+    a helpdesk, mail, and a live SIEM — and I can walk you through every failure
+    it produced along the way, because I'm the one who traced each of them to
+    root cause.
+  </p>
+  <div class="hero-loc">Morocco — open to IT Support / Junior Sysadmin / Helpdesk roles</div>
+
+  <div class="boot-log reveal">
+    <div class="boot-row"><span class="host">pfsense</span><span class="state ok">[ ok ]</span><span class="desc">edge firewall — WAN/LAN segmentation, NAT</span></div>
+    <div class="boot-row"><span class="host">dc01 + dc02</span><span class="state ok">[ ok ]</span><span class="desc">AD DS, DNS, DHCP failover, replication</span></div>
+    <div class="boot-row"><span class="host">filesrv01</span><span class="state ok">[ ok ]</span><span class="desc">FSRM shares, GPO-deployed printer</span></div>
+    <div class="boot-row"><span class="host">ticket01</span><span class="state ok">[ ok ]</span><span class="desc">osTicket helpdesk</span></div>
+    <div class="boot-row"><span class="host">mail01</span><span class="state ok">[ ok ]</span><span class="desc">Postfix / Dovecot / Roundcube</span></div>
+    <div class="boot-row"><span class="host">sentinel</span><span class="state warn">[ monitor ]</span><span class="desc">Azure Arc hybrid onboarding, live KQL detections</span></div>
+  </div>
+</section>
+
+<section id="about" class="wrap">
+  <div class="sec-head reveal">
+    <div class="eyebrow">About</div>
+    <h2>Profile</h2>
+  </div>
+  <div class="prose reveal">
+    <p>
+      I hold the Google IT Support Professional Certificate and built HelpDeskLab
+      to go beyond scripted tutorials: seven services that actually depend on
+      each other, on one network, producing the kind of subtle, multi-layered
+      failures a real environment produces — not a clean happy-path walkthrough.
+    </p>
+    <p>
+      Every module is documented with real screenshots, configuration detail,
+      and an honest account of what broke and how I diagnosed it. That
+      diagnostic process, more than any single service, is the point of the
+      project.
+    </p>
+  </div>
+</section>
+
+<section id="project" class="wrap">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Featured Project</div>
+    <h2>HelpDeskLab — Multi-Server IT Infrastructure</h2>
+    <p>A self-built lab simulating a real small-business / MSP client environment, built end-to-end in VirtualBox.</p>
+  </div>
+
+  <div class="reveal">
+    <div class="table-scroll">
+      <table class="lab-table">
+        <thead>
+          <tr><th>Layer</th><th>Components</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Virtualization</td><td>VirtualBox-hosted multi-VM lab</td></tr>
+          <tr><td>Edge / network</td><td>pfSense dual-interface edge (WAN + LAN)</td></tr>
+          <tr><td>Identity core</td><td>DC01 + DC02 — AD DS, DNS, DHCP failover</td></tr>
+          <tr><td>Business services</td><td>FILESRV01 (shares/print), TICKET01 (osTicket), MAIL01 (Postfix/Dovecot/Roundcube)</td></tr>
+          <tr><td>Security monitoring</td><td>Azure Arc + Log Analytics + Microsoft Sentinel</td></tr>
+          <tr><td>Internal subnet</td><td>192.168.50.0/24</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-scroll" style="margin-top:44px;">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Project</th><th>Demonstrates</th><th>The debug</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>01</td>
+            <td><a href="https://github.com/Vyxus/it-support-portfolio/blob/main/01-firewall-pfsense" target="_blank" rel="noopener">Firewall &amp; Network Edge</a></td>
+            <td>WAN/LAN segmentation, NAT, firewall rules</td>
+            <td>Interface assignment vs. VirtualBox host-only adapters</td>
+          </tr>
+          <tr>
+            <td>02</td>
+            <td><a href="https://github.com/Vyxus/it-support-portfolio/blob/main/02-ad-domain-lab" target="_blank" rel="noopener">AD Domain Lab</a></td>
+            <td>OUs, department groups, 3 GPOs, NTFS permissions proven both ways</td>
+            <td>An unattended-install account that looked like admin but wasn't</td>
+          </tr>
+          <tr>
+            <td>03</td>
+            <td><a href="https://github.com/Vyxus/it-support-portfolio/blob/main/03-second-dc-ha" target="_blank" rel="noopener">Second DC &amp; High Availability</a></td>
+            <td>DHCP failover, a real kill test (DC01 off, DC02 keeps the domain alive)</td>
+            <td>The DC rename cascade — 6 root causes ↓</td>
+          </tr>
+          <tr>
+            <td>04</td>
+            <td><a href="https://github.com/Vyxus/it-support-portfolio/blob/main/04-file-print-server" target="_blank" rel="noopener">File &amp; Print Server</a></td>
+            <td>Migrated shares, FSRM quotas, GPO-deployed printer</td>
+            <td>Stale IPv6 DNS placeholders + a silently-skipped migration step</td>
+          </tr>
+          <tr>
+            <td>05</td>
+            <td><a href="https://github.com/Vyxus/it-support-portfolio/blob/main/05-ticketing-system" target="_blank" rel="noopener">Ticketing System (osTicket)</a></td>
+            <td>Full LAMP stack, full ticket lifecycle</td>
+            <td>A cryptic HTTP 500 traced to a silently-rejected MySQL password change</td>
+          </tr>
+          <tr>
+            <td>06</td>
+            <td><a href="https://github.com/Vyxus/it-support-portfolio/blob/main/06-mail-server" target="_blank" rel="noopener">Mail Server</a></td>
+            <td>Real SMTP delivery + IMAP webmail</td>
+            <td>A Dovecot config override hiding the inbox ↓</td>
+          </tr>
+          <tr>
+            <td>09</td>
+            <td><a href="https://github.com/Vyxus/it-support-portfolio/blob/main/09-siem-sentinel" target="_blank" rel="noopener">SIEM with Microsoft Sentinel</a></td>
+            <td>Azure Arc hybrid onboarding, live KQL detections</td>
+            <td>A 3-layer DNS → auth → RBAC chain, plus a documented platform limitation</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="incident">
+      <div class="tag">Troubleshooting highlight</div>
+      <h3>The DC rename cascade</h3>
+      <p>
+        Renaming a domain controller mid-project (<code>DC1</code> → <code>DC01</code>)
+        cascaded into six independent, hard-to-connect failures: a Kerberos error
+        that was actually about stale DNS, a DHCP authorization failure, a loopback
+        self-authentication quirk, a stale AD computer object, a DHCP scope missing
+        failover DNS options, and a GPO that accidentally locked out the DCs
+        themselves. Each layer needed its own diagnosis — fixing one didn't fix
+        the next.
+      </p>
+    </div>
+
+    <div class="incident">
+      <div class="tag">Troubleshooting highlight</div>
+      <h3>Chasing a ghost in the mailbox</h3>
+      <p>
+        Roundcube threw an internal error loading the inbox, even though Postfix
+        logs confirmed every message was delivered. Permission and package fixes
+        made partial progress but never solved it. Reading Dovecot's own verbose
+        debug trace (<code>doveadm -Dv force-resync</code>) revealed a
+        <code>mail_inbox_path</code> override in <code>10-mail.conf</code> silently
+        pointing IMAP at an empty directory — a completely different location
+        than where mail was actually landing. Every symptom pointed to a
+        plausible-but-wrong cause; only the debug log revealed the real one.
+      </p>
+    </div>
+
+    <p class="scope-note">
+      Two originally-planned modules — VLAN segmentation and scripted endpoint
+      hardening — were deliberately descoped due to time, in favor of finishing
+      the seven services above to a high standard rather than spreading thinner
+      across nine.
+    </p>
+  </div>
+</section>
+
+<section id="skills" class="wrap">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Skills</div>
+    <h2>Skills &amp; Technologies</h2>
+  </div>
+  <dl class="skill-def reveal">
+    <div class="skill-def-row">
+      <dt>Windows Server &amp; Identity</dt>
+      <dd>Active Directory Domain Services · DNS &amp; DHCP (incl. failover) · Group Policy Objects · NTFS permissions &amp; security groups · FSRM storage quotas</dd>
+    </div>
+    <div class="skill-def-row">
+      <dt>Networking &amp; Security</dt>
+      <dd>pfSense firewall / NAT / edge routing · network segmentation &amp; subnetting · Microsoft Sentinel SIEM &amp; KQL · Azure Arc hybrid management · detection engineering</dd>
+    </div>
+    <div class="skill-def-row">
+      <dt>Linux &amp; Services</dt>
+      <dd>Ubuntu Server administration · LAMP stack (Apache/MySQL/PHP) · Postfix &amp; Dovecot mail delivery · osTicket helpdesk platform · service/log-level debugging</dd>
+    </div>
+    <div class="skill-def-row">
+      <dt>Diagnostic Method</dt>
+      <dd>Root-cause isolation over guesswork · reading verbose/debug logs · systematic elimination of causes · documenting scope limits honestly · live failure testing (kill tests)</dd>
+    </div>
+    <div class="skill-def-row">
+      <dt>Hardware</dt>
+      <dd>Custom PC assembly &amp; compatibility research · boot-failure and performance-bottleneck diagnostics · structured root-cause repair</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="wrap">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Credentials</div>
+    <h2>Certifications &amp; Languages</h2>
+  </div>
+  <div class="two-col reveal">
+    <div class="cert">
+      <h4>Google IT Support Professional Certificate</h4>
+      <p>Comprehensive training covering computer networking, operating systems (Windows &amp; Linux), system administration, troubleshooting methodology, and customer service in IT environments.</p>
+    </div>
+    <div class="lang">
+      <div class="lang-row"><span>English</span><span class="lvl">Fluent</span></div>
+      <div class="lang-row"><span>Arabic</span><span class="lvl">Proficient</span></div>
+      <div class="lang-row"><span>French</span><span class="lvl">Conversational</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="wrap">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Contact</div>
+    <h2>Get in touch</h2>
+  </div>
+  <div class="reveal">
+    <div class="contact-grid">
+      <div class="contact-row"><span class="k">email</span><span class="v"><a href="mailto:AkramEIAsouly@proton.me">AkramEIAsouly@proton.me</a></span></div>
+      <div class="contact-row"><span class="k">linkedin</span><span class="v"><a href="https://www.linkedin.com/in/akram-el-asouly/" target="_blank" rel="noopener">akram-el-asouly</a></span></div>
+      <div class="contact-row"><span class="k">github</span><span class="v"><a href="https://github.com/Vyxus/it-support-portfolio" target="_blank" rel="noopener">Vyxus/it-support-portfolio</a></span></div>
+    </div>
+    <a class="btn" href="mailto:AkramEIAsouly@proton.me">Send an email</a>
+  </div>
+</section>
+
+<footer>helpdesklab.local — maintained by Akram El Asouly</footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    items.forEach(el => io.observe(el));
+  } else {
+    items.forEach(el => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
