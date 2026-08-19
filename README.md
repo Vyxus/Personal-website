@@ -1,11 +1,11 @@
 
-  # Create Portfolio Page
+  # Akram El Asouly | IT Support Portfolio
 
-  This is a code bundle for Create Portfolio Page. The original project is available at https://www.figma.com/design/6L3Lw8SavCcHivY54in23r/Create-Portfolio-Page.
+  Production portfolio for Akram El Asouly, focused on IT support, helpdesk, Windows infrastructure, Microsoft 365, Entra ID, and Intune.
 
   ## Running the code
 
-  Run `npm i` to install the dependencies.
+  Run `pnpm install` to install the dependencies.
 
-  Run `npm run dev` to start the development server.
+  Run `pnpm dev` to start the development server.
   
