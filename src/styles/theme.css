@@ -1,7 +1,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --font-size: 15px;
+  --font-size: 16px;
   --background: #080808;
   --foreground: #d4d4d4;
   --card: #0e0e0e;
